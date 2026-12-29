@@ -5,6 +5,6 @@ python-multipart==0.0.20
 PyNiteFEA==3.4.0
 pymvr==1.0.7
 pygdtf==1.4.5
-numpy==1.26.4
-scipy==1.14.1
+numpy>=2.4.0,<3
+scipy>=1.17.0,<2
 sqlite-vec==0.1.6

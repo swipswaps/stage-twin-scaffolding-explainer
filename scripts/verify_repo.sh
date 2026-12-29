@@ -18,7 +18,6 @@ for shf in scripts/backup_db.sh scripts/bootstrap_gh_pages.sh scripts/start_stac
   if [ "$?" -eq 0 ]; then pass "bash -n $shf"; else fail "bash -n $shf"; fi
 done
 
-# Scan ONLY the non-self scripts (verify_repo.sh holds the pattern literals itself)
 for pat in 'set -e' '2>/dev/null' 'subprocess.run' 'exit 1' 'rm -rf'; do
   if grep -F "$pat" scripts/backup_db.sh scripts/bootstrap_gh_pages.sh scripts/start_stack.sh > /dev/null; then
     fail "banned '$pat' in scripts/"
@@ -26,6 +25,18 @@ for pat in 'set -e' '2>/dev/null' 'subprocess.run' 'exit 1' 'rm -rf'; do
     pass "no '$pat' in scripts/"
   fi
 done
+
+# Dependency pins must satisfy PyNiteFEA 3.4.0 (numpy>=2.4.0) and scipy 1.17 (numpy>=1.26.4)
+if awk '/^numpy>=2\.4\.0,<3$/ {found=1} END {exit !found}' requirements.txt; then
+  pass "requirements: numpy>=2.4.0,<3"
+else
+  fail "requirements: numpy pin must be >=2.4.0,<3"
+fi
+if awk '/^scipy>=1\.17\.0,<2$/ {found=1} END {exit !found}' requirements.txt; then
+  pass "requirements: scipy>=1.17.0,<2"
+else
+  fail "requirements: scipy pin must be >=1.17.0,<2"
+fi
 
 if grep -q 'location /api/' docker/nginx.conf; then pass "nginx /api/ block present"; else fail "nginx /api/ missing"; fi
 if grep -q 'proxy_pass http://backend:8000' docker/nginx.conf; then pass "nginx proxies to backend"; else fail "nginx not proxying"; fi
