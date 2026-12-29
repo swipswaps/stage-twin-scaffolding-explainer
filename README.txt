@@ -19,10 +19,10 @@ DUAL-PLANE OPERATION
    insecure localhost content or run "npm run dev" locally.
 
 SCRIPTS
-  scripts/bootstrap_gh_pages.sh  Idempotent POST/PUT Pages provisioning
+  scripts/bootstrap_gh_pages.sh  Idempotent PUT Pages provisioning
   scripts/backup_db.sh           WAL checkpoint + online backup + integrity_check
   scripts/verify_repo.sh         Gated syntax, DB, README, shell-rule audit
-  scripts/start_stack.sh         Docker up --wait + health poll + xdg-open
+  scripts/start_stack.sh         docker down + up --wait + health + xdg-open
 
 REFERENCES
   GDTF/MVR: https://gdtf-share.com/

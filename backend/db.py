@@ -22,7 +22,6 @@ def get_connection() -> sqlite3.Connection:
     return conn
 
 def _probe_vec() -> None:
-    """Probe sqlite-vec once; record specific error class."""
     global VEC_MODE, VEC_ERROR
     with _LOCK:
         if VEC_MODE == "sqlite-vec":
@@ -35,7 +34,7 @@ def _probe_vec() -> None:
         conn = get_connection()
         try:
             if not hasattr(conn, "enable_load_extension"):
-                VEC_MODE, VEC_ERROR = "fts5_only", "AttributeError: enable_load_extension absent (SQLITE_OMIT_LOAD_EXTENSION)"
+                VEC_MODE, VEC_ERROR = "fts5_only", "AttributeError: enable_load_extension absent"
                 return
             conn.enable_load_extension(True)
             sqlite_vec.load(conn)

@@ -16,7 +16,6 @@ def generate_sample_mvr(output_path: Path) -> Path:
         ("Downstage_Spot_L",-3,-4,8),("Downstage_Spot_R",3,-4,8),
         ("Upstage_LED_Wall_L",-3,4,8),("Upstage_LED_Wall_R",3,4,8)]:
         child_list.fixtures.append(pymvr.Fixture(name=name, matrix=pymvr.Matrix([[1,0,0,0],[0,1,0,0],[0,0,1,0],[x,y,z,1]])))
-    # FIX: serialize_scene first, then serialize_user_data
     mvr_writer.serialize_scene(scene_obj)
     mvr_writer.serialize_user_data(pymvr.UserData())
     mvr_writer.write_mvr(output_path)

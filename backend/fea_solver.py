@@ -39,8 +39,6 @@ def solve_stage_twin(wind_speed_ms=8.0, wind_angle_deg=0.0, pa_load_kn=6.5, led_
     for m_name,ni,nj,role in MEMBERS:
         model.add_member(m_name,ni,nj,"ScaffoldAlu","Tube48x3")
         if role in ("brace","truss"):
-            # Pin-ended: release Ry,Rz at both ends.
-            # Signature: def_releases(name,Dxi,Dyi,Dzi,Rxi,Ryi,Rzi,Dxj,Dyj,Dzj,Rxj,Ryj,Rzj)
             model.def_releases(m_name,False,False,False,False,True,True,False,False,False,False,True,True)
     for s in SUPPORTS: model.def_support(s,support_DX=True,support_DY=True,support_DZ=True)
     model.add_node_load("T_FL","FZ",-pa_load_kn,case="D")

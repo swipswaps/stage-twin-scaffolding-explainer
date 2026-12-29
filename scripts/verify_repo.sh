@@ -26,7 +26,6 @@ for pat in 'set -e' '2>/dev/null' 'subprocess.run' 'exit 1' 'rm -rf'; do
   fi
 done
 
-# Dependency pins must satisfy PyNiteFEA 3.4.0 (numpy>=2.4.0) and scipy 1.17 (numpy>=1.26.4)
 if awk '/^numpy>=2\.4\.0,<3$/ {found=1} END {exit !found}' requirements.txt; then
   pass "requirements: numpy>=2.4.0,<3"
 else
@@ -44,6 +43,8 @@ if grep -q 'depends_on' docker-compose.yml; then pass "compose depends_on presen
 if grep -q 'setup-python@v6' .github/workflows/deploy.yml; then pass "setup-python@v6"; else fail "setup-python not v6"; fi
 if grep -q 'def_releases' backend/fea_solver.py; then pass "PyNite def_releases present"; else fail "def_releases missing"; fi
 if grep -q 'serialize_scene' backend/mvr_pipeline.py; then pass "pymvr serialize_scene present"; else fail "pymvr serialize_scene missing"; fi
+if grep -q -- '--retries' docker/Dockerfile.backend; then pass "pip --retries present"; else fail "pip --retries missing"; fi
+if grep -q -- '--timeout' docker/Dockerfile.backend; then pass "pip --timeout present"; else fail "pip --timeout missing"; fi
 
 python3 -m py_compile backend/__init__.py backend/db.py backend/mvr_pipeline.py backend/fea_solver.py backend/main.py
 if [ "$?" -eq 0 ]; then pass "py_compile backend/*.py"; else fail "py_compile backend/*.py"; fi
