@@ -1,0 +1,10 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+websockets==13.1
+python-multipart==0.0.20
+PyNiteFEA==3.4.0
+pymvr==1.0.7
+pygdtf==1.4.5
+numpy==1.26.4
+scipy==1.14.1
+sqlite-vec==0.1.6
